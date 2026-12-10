@@ -39,7 +39,7 @@ func main() {
 		if e.Location != nil {
 			loc = *e.Location
 		}
-		fmt.Printf("   %s  %-45s %s\n",
+		fmt.Printf("   %s  %-45s  %s\n",
 			e.Datetime.Format("Jan 02 15:04"),
 			e.Status,
 			loc,
