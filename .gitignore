@@ -1,0 +1,37 @@
+# Compiled binaries
+/track
+/tracker
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+
+# Test output
+*.test
+*.out
+coverage.*
+*.coverprofile
+
+# Go workspace file (local only)
+go.work
+go.work.sum
+
+# Secrets — your Ship24 key stays in env vars, never here
+.env
+.env.*
+!.env.example
+
+# Local cache / database
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor / OS junk
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
