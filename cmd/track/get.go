@@ -2,11 +2,8 @@ package main
 
 import (
 	"context"
-	"errors"
 	"fmt"
-	"os"
 
-	"github.com/edwrdq/tracker/ship24"
 	"github.com/spf13/cobra"
 )
 
@@ -15,12 +12,10 @@ var getCmd = &cobra.Command{
 	Short: "Look up a package once without saving it",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		key := os.Getenv("SHIP24_API_KEY")
-		if key == "" {
-			return errors.New("SHIP24_API_KEY not set")
+		client, err := newClient()
+		if err != nil {
+			return err
 		}
-
-		client := ship24.NewClient(key)
 		t, err := client.Track(context.Background(), args[0])
 		if err != nil {
 			return err
