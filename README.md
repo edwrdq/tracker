@@ -41,9 +41,15 @@ Or with Go directly:
 ## Usage
 
 ```sh
-track <tracking-number>
-``` 
-Spaces and dashes are automatically stripped, so you can paste numbers however they are formatted. 
+track get <tracking-number>              # look up a package once, without saving it
+track add <tracking-number> -n stickers  # save a package with a nickname
+track ls                                 # refresh + list all saved packages (in parallel!)
+track ls --offline                       # show saved data instantly, no API calls
+track rm stickers                        # remove by name or tracking number
+```
+
+spaces and dashes are automatically stripped so you can paste numbers however theyre formatted
+saved packages live in `~/.config/track/packages.json`.
 
 > [!NOTE]
 > the first time you track a number, Ship24 may still be fetching it from the carrier and show `pending` with no events. Give it a few minutes and run it again, retracking a number doesnt use quota.
@@ -59,8 +65,8 @@ internal/store/ local cache (soon!!)
  - tracking numbers are normalized and validated locally as to not burn quota
 
 ## Roadmap 
-- [ ] `track add` / `track ls` — save packages and see/load them all at once
-- [ ] local cache so `ls` is instant
+- [x] `track add` / `track ls` — save packages and see/load them all at once
+- [x] local cache so `ls` is instant
 - [ ] Colors + a progress bar on deliveries
 - [ ] `track check` for cron, only printing when something changes 
 - [ ] `--json` output for scripting 
